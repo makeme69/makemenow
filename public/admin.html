@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width,initial-scale=1.0">
+
+<title>MaKeMe Admin</title>
+
+<link rel="stylesheet"
+href="admin.css">
+
+</head>
+
+<body>
+
+<header class="header">
+
+<h1>⚙ MaKeMe Admin</h1>
+
+<div id="adminEmail"></div>
+
+<button id="logoutBtn">
+
+Logout
+
+</button>
+
+</header>
+
+<div class="main">
+
+<aside class="sidebar">
+
+<button id="dashboardBtn">
+
+Dashboard
+
+</button>
+
+<button id="usersBtn">
+
+Users
+
+</button>
+
+<button id="interfaithBtn">
+
+Interfaith Requests
+
+</button>
+
+</aside>
+
+<section class="content">
+
+<div
+id="dashboardPage"
+class="page">
+
+<h2>Dashboard</h2>
+
+<div class="cards">
+
+<div class="card">
+
+<h3 id="totalUsers">
+
+0
+
+</h3>
+
+<p>Total Users</p>
+
+</div>
+
+<div class="card">
+
+<h3 id="pendingRequests">
+
+0
+
+</h3>
+
+<p>Pending</p>
+
+</div>
+
+<div class="card">
+
+<h3 id="approvedRequests">
+
+0
+
+</h3>
+
+<p>Approved</p>
+
+</div>
+
+<div class="card">
+
+<h3 id="rejectedRequests">
+
+0
+
+</h3>
+
+<p>Rejected</p>
+
+</div>
+
+</div>
+
+</div>
+<!-- ========================= -->
+<!-- USERS PAGE -->
+<!-- ========================= -->
+
+<div
+id="usersPage"
+class="page"
+style="display:none;">
+
+<h2>Users</h2>
+
+<input
+type="text"
+id="userSearch"
+placeholder="Search User">
+
+<div id="usersList">
+
+Loading...
+
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- INTERFAITH PAGE -->
+<!-- ========================= -->
+
+<div
+id="interfaithPage"
+class="page"
+style="display:none;">
+
+<h2>Interfaith Requests</h2>
+
+<input
+type="text"
+id="requestSearch"
+placeholder="Search Username">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Username</th>
+
+<th>Email</th>
+
+<th>Request Time</th>
+
+<th>Click Count</th>
+
+<th>Status</th>
+
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody id="requestTable">
+
+<tr>
+
+<td colspan="6">
+
+Loading...
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+</div>
+
+<script
+type="module"
+src="admin.js">
+
+</script>
+
+</body>
+
+</html>

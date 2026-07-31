@@ -1,0 +1,467 @@
+<!DOCTYPE html><html>
+<head>
+<meta charset="UTF-8">
+<title>MaKeMe Chat</title><style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#000;
+color:#fff;
+height:100vh;
+overflow:hidden;
+}
+
+.chat-container{
+height:100vh;
+display:flex;
+flex-direction:column;
+}
+
+.header{
+position:fixed;
+top:0;
+left:0;
+right:0;
+height:80px;
+background:#000;
+border-bottom:1px solid #222;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 15px;
+z-index:999;
+}
+
+.left-section{
+display:flex;
+align-items:center;
+}
+
+.back-btn{
+font-size:28px;
+cursor:pointer;
+margin-right:12px;
+}
+
+.profile-pic{
+width:52px;
+height:52px;
+border-radius:50%;
+object-fit:cover;
+border:2px solid #ff2d7a;
+margin-right:12px;
+}
+
+.user-details{
+display:flex;
+flex-direction:column;
+}
+
+.user-name{
+font-size:18px;
+font-weight:700;
+}
+
+.user-status{
+font-size:13px;
+color:#00ff55;
+margin-top:2px;
+}
+
+.right-section{
+display:flex;
+align-items:center;
+gap:18px;
+}
+
+.icon-btn{
+font-size:24px;
+cursor:pointer;
+}
+
+.messages{
+position:fixed;
+top:80px;
+bottom:90px;
+left:0;
+right:0;
+overflow-y:auto;
+padding:15px;
+background:#000;
+}
+
+.day-tag{
+width:fit-content;
+margin:10px auto 20px auto;
+background:#181818;
+padding:8px 16px;
+border-radius:20px;
+font-size:13px;
+color:#ddd;
+}
+
+.msg{
+padding:14px 18px;
+border-radius:22px;
+margin-bottom:10px;
+max-width:75%;
+width:fit-content;
+word-break:break-word;
+font-size:16px;
+}
+
+.left{
+background:#1f1f1f;
+color:white;
+}
+
+.right{
+background:linear-gradient(
+135deg,
+#ff0080,
+#ff3d6e
+);
+color:white;
+margin-left:auto;
+}
+
+.bottom-bar{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+height:90px;
+background:#000;
+border-top:1px solid #222;
+display:flex;
+align-items:center;
+gap:10px;
+padding:12px;
+}
+
+.action-btn{
+width:70px;
+height:70px;
+border:none;
+border-radius:50%;
+background:#1f1f1f;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:34px;
+cursor:pointer;
+color:white;
+flex-shrink:0;
+}
+
+.message-input{
+flex:1;
+height:52px;
+border:none;
+outline:none;
+border-radius:28px;
+background:#181818;
+padding:0 18px;
+color:white;
+font-size:16px;
+}
+
+.send-btn{
+width:55px;
+height:55px;
+border:none;
+border-radius:50%;
+background:#ff2d7a;
+color:white;
+font-size:22px;
+cursor:pointer;
+}
+
+}
+
+</style></head><body>
+
+<div class="chat-container">
+
+<div class="header">
+
+<div class="left-section">
+
+<div class="back-btn" onclick="history.back()">
+←
+</div>
+
+<img
+id="userPhoto"
+class="profile-pic"
+src="images/logo.png">
+
+<div class="user-details">
+
+<div id="chatName" class="user-name">
+Loading...
+</div>
+
+<div class="user-status">
+🟢 Online
+</div>
+
+</div>
+
+</div>
+
+<div class="right-section">
+
+<div class="icon-btn">
+📞
+</div>
+
+<div class="icon-btn">
+🎥
+</div>
+
+<div class="icon-btn">
+⋮
+</div>
+
+</div>
+
+</div>
+
+<div id="messages" class="messages">
+
+<div class="day-tag">
+Today
+</div>
+
+</div>
+
+<div class="bottom-bar">
+
+<label for="galleryFile" class="action-btn">
+🖼️
+</label>
+
+<input
+type="file"
+id="galleryFile"
+accept="image/*"
+hidden>
+
+<label for="cameraFile" class="action-btn">
+📷
+</label>
+
+<input
+type="file"
+id="cameraFile"
+accept="image/*"
+capture="environment"
+hidden>
+
+<input
+id="messageInput"
+class="message-input"
+placeholder="Type a message...">
+
+<button
+id="voiceBtn"
+class="action-btn">
+🎤
+</button>
+
+<button
+id="sendBtn"
+class="send-btn">
+➤
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+document.getElementById("galleryFile").addEventListener("change",function(){
+
+alert("Gallery Image Selected");
+
+});
+
+document.getElementById("cameraFile").addEventListener("change",function(){
+
+alert("Camera Image Selected");
+
+});
+
+document.getElementById("voiceBtn").addEventListener("click",function(){
+
+alert("Voice Message Feature Coming Next");
+
+});
+
+</script>
+
+
+<script type="module">
+
+console.log("CHAT SCRIPT LOADED");
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
+
+import {
+getFirestore,
+collection,
+addDoc,
+query,
+orderBy,
+onSnapshot
+}
+from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
+const firebaseConfig = {
+apiKey:"AIzaSyA5Y1FqxM9wnqKiB_Fv6-rc2kw-h33AvFg",
+authDomain:"makeme-1f29b.firebaseapp.com",
+projectId:"makeme-1f29b",
+storageBucket:"makeme-1f29b.firebasestorage.app",
+messagingSenderId:"197191209445",
+appId:"1:197191209445:web:499c8daa1678d77bee9f0c"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+import {
+getAuth,
+onAuthStateChanged
+}
+from "https://www.gstatic.com/firebasejs/12.14.0/firebase-auth.js";
+
+const auth = getAuth(app);
+
+onAuthStateChanged(auth,(user)=>{
+
+    if(!user){
+        location.href="login.html";
+        return;
+    }
+
+    startChat(user.uid);
+
+});
+console.log(auth.currentUser);
+
+const params = new URLSearchParams(window.location.search);
+
+const chatId = params.get("uid");
+
+console.log("Current Chat ID:", chatId);
+
+const messagesDiv = document.getElementById("messages");
+
+function startChat(senderName){
+
+    document.getElementById("sendBtn").onclick = async ()=>{
+
+        const text = document.getElementById("messageInput").value.trim();
+
+        if(!text) return;
+
+        await addDoc(
+            collection(db,"chats",chatId,"messages"),
+            {
+                senderId: senderName,
+                text:text,
+                time:Date.now()
+            }
+        );
+
+        document.getElementById("messageInput").value="";
+    };
+
+    const q = query(
+        collection(db,"chats",chatId,"messages"),
+        orderBy("time","asc")
+    );
+
+    onSnapshot(q,(snap)=>{
+
+        messagesDiv.innerHTML="";
+
+        snap.forEach((doc)=>{
+
+            const msg = doc.data();
+
+            messagesDiv.innerHTML += `
+            <div class="msg ${msg.senderId===senderName?"right":"left"}">
+
+                <div style="font-size:16px;line-height:1.4;">
+                    ${msg.text}
+                </div>
+
+                <div style="
+                    font-size:11px;
+                    margin-top:6px;
+                    opacity:.8;
+                    text-align:right;
+                ">
+                    ${new Date(msg.time).toLocaleTimeString([],{
+                        hour:'2-digit',
+                        minute:'2-digit'
+                    })}
+
+                    ${msg.senderId===senderName ? "✓✓" : ""}
+                </div>
+
+            </div>
+            `;
+
+        });
+
+        messagesDiv.scrollTop = messagesDiv.scrollHeight;
+
+    });
+
+}
+<div style="
+font-size:16px;
+line-height:1.4;
+">
+${msg.text}
+</div>
+
+<div style="
+font-size:11px;
+margin-top:6px;
+opacity:.8;
+text-align:right;
+">
+${new Date(msg.time).toLocaleTimeString([],{
+hour:'2-digit',
+minute:'2-digit'
+})}
+
+${msg.senderId==="admin" ? "✓✓" : ""}
+</div>
+
+</div>
+
+`;
+
+});
+
+messagesDiv.scrollTop =
+messagesDiv.scrollHeight;
+
+});
+
+</script>
+
+</body>
+</html>

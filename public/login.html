@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+<title>MakeMe Login</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+height:100vh;
+background:#0f172a;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.container{
+width:380px;
+padding:25px;
+border-radius:20px;
+background:#1e293b;
+box-shadow:0 0 30px black;
+}
+
+h2{
+color:white;
+text-align:center;
+margin-bottom:20px;
+}
+
+input,select{
+
+width:100%;
+padding:13px;
+margin:8px 0;
+border:none;
+border-radius:10px;
+
+}
+
+button{
+
+width:100%;
+padding:13px;
+margin-top:10px;
+border:none;
+border-radius:10px;
+color:white;
+font-size:16px;
+
+}
+
+
+.signup{
+background:#22c55e;
+}
+
+.login{
+background:#3b82f6;
+}
+
+.forgot{
+background:#f59e0b;
+}
+
+
+#extra{
+display:none;
+}
+
+
+.msg{
+color:white;
+text-align:center;
+margin-top:15px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<div class="container">
+
+
+<h2>MakeMe Login</h2>
+
+
+<input id="email" placeholder="Email Address">
+
+
+<input id="password"
+type="password"
+placeholder="Password">
+
+
+
+<div id="extra">
+
+
+<input id="username"
+placeholder="Username">
+
+
+<input id="fullname"
+placeholder="Full Name">
+
+
+<select id="gender">
+
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+
+</select>
+
+
+<input 
+type="file"
+id="photo"
+accept="image/*">
+
+
+</div>
+
+
+
+
+<button class="signup"
+onclick="signup()">
+
+Signup
+
+</button>
+
+
+
+<button class="login"
+onclick="login()">
+
+Login
+
+</button>
+
+
+
+<button class="forgot"
+onclick="forgotPassword()">
+
+Forgot Password
+
+</button>
+
+
+
+<div id="msg" class="msg"></div>
+
+
+</div>
+
+
+
+
+
+<script type="module">
+
+import {
+initializeApp
+}
+from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
+
+
+import {
+
+getAuth,
+createUserWithEmailAndPassword,
+signInWithEmailAndPassword,
+sendPasswordResetEmail,
+onAuthStateChanged
+
+}
+from "https://www.gstatic.com/firebasejs/12.14.0/firebase-auth.js";
+
+
+import {
+
+getFirestore,
+doc,
+setDoc,
+query,
+collection,
+where,
+getDocs
+
+}
+from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
+
+
+
+const firebaseConfig={
+
+
+apiKey:"AIzaSyA5Y1FqxM9wnqKiB_Fv6-rc2kw-h33AvFg",
+
+authDomain:"makeme-1f29b.firebaseapp.com",
+
+projectId:"makeme-1f29b",
+
+storageBucket:"makeme-1f29b.firebasestorage.app",
+
+messagingSenderId:"197191209445",
+
+appId:"1:197191209445:web:499c8daa1678d77bee9f0c"
+
+};
+
+
+
+const app=initializeApp(firebaseConfig);
+
+
+const auth=getAuth(app);
+
+const db=getFirestore(app);
+
+
+
+function show(t){
+
+document.getElementById("msg").innerText=t;
+
+}
+
+
+
+// already login
+
+
+let signupMode=false;
+
+
+
+window.signup=async()=>{
+
+
+if(!signupMode){
+
+document.getElementById("extra").style.display="block";
+
+signupMode=true;
+
+show("Fill details");
+
+return;
+
+}
+
+
+
+let email =
+document.getElementById("email").value;
+
+
+let password =
+document.getElementById("password").value;
+
+
+
+try{
+
+
+const result = await createUserWithEmailAndPassword(
+auth,
+email,
+password
+);
+
+const uid = result.user.uid;
+
+await setDoc(doc(db,"users",uid),{
+
+email: email,
+username: document.getElementById("username").value,
+fullname: document.getElementById("fullname").value,
+gender: document.getElementById("gender").value,
+
+bio:"",
+photo:"images/logo.png",
+phone:"optional",
+
+role:"user",
+
+createdAt:new Date().toISOString(),
+
+isOnline:true,
+isPremium:false,
+isBanned:false,
+
+lastSeen:Date.now(),
+visitCount:1
+
+},{merge:true});
+
+console.log("Firestore User Saved :", uid);
+
+alert("Signup Success");
+
+await result.user.reload();
+
+window.location.replace("profile.html");
+
+
+}
+
+catch(e){
+
+console.error(e);
+
+show(e.message);
+
+}
+
+
+}
+
+
+
+
+
+
+
+
+
+window.login=async()=>{
+
+
+let id =
+document.getElementById("email").value;
+
+
+let password =
+document.getElementById("password").value;
+
+
+
+try{
+
+
+let email=id;
+
+
+
+// username se login
+
+if(!id.includes("@")){
+
+
+let q=query(
+
+collection(db,"users"),
+
+where("username","==",id)
+
+);
+
+
+let snap=await getDocs(q);
+
+
+
+if(snap.empty){
+
+show("Username not found");
+
+return;
+
+}
+
+
+email=snap.docs[0].data().email;
+
+
+}
+
+
+
+
+await signInWithEmailAndPassword(
+
+auth,
+email,
+password
+
+);
+
+
+
+window.location.replace("profile.html");
+
+
+
+}
+
+
+catch(e){
+
+show("Wrong email/username or password");
+
+}
+
+
+}
+
+
+
+
+
+
+
+
+window.forgotPassword=async()=>{
+
+
+let email =
+document.getElementById("email").value;
+
+
+
+try{
+
+
+await sendPasswordResetEmail(
+auth,
+email
+);
+
+
+show("Reset link sent");
+
+
+}
+
+catch(e){
+
+show(e.message);
+
+}
+
+
+
+
+}
+
+
+</script>
+
+
+</body>
+</html>

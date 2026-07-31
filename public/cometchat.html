@@ -1,0 +1,21 @@
+import { CometChat } from "@cometchat/chat-sdk-javascript";
+
+const appID = "16810615084b33ee8";
+const region = "IN";
+const authKey = "YAHAN_APNI_AUTH_KEY_DALO";
+
+const appSetting = new CometChat.AppSettingsBuilder()
+.subscribePresenceForAllUsers()
+.setRegion(region)
+.build();
+
+CometChat.init(appID, appSetting).then(
+()=>{
+console.log("CometChat Ready");
+},
+(error)=>{
+console.log(error);
+}
+);
+
+export { CometChat, authKey };

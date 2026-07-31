@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="google-adsense-account" content="ca-pub-5676499678366304">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5676499678366304"
+     crossorigin="anonymous"></script>
+<meta name="google-site-verification" content="l0YBj8SdDo0--AdIL9tpiKVr5DzG1_HzxPFxSNMklXM" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification=H0mA9qOOj716ZL7aMImm-K4ZIrcLtTi3aLemldkY3S4" />
+<title>MaKeMe - Free Download HD Movies, Web Series, makemenow, Hollywood, Bollywood, South Hindi Dubbed</title>
+
+<meta name="description" content="Watch Free Download HD Hollywood, Bollywood, South Hindi Dubbed movies and web series on MaKeMe. Discover the latest movies with a fast and easy experience.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poiret+One&display=swap" rel="stylesheet">
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Montserrat',sans-serif;
+}
+
+body{
+background:#f2f2f2;
+}
+
+.header{
+background:#fff;
+height:70px;
+display:grid;
+grid-template-columns:80px 1fr 80px;
+align-items:center;
+padding:0 10px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+position:sticky;
+top:0;
+z-index:999;
+}
+
+.left-icons,
+.right-icons{
+width:80px;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.left-icons span,
+.right-icons span{
+width:46px;
+height:46px;
+display:flex;
+align-items:center;
+justify-content:center;
+background:#fff;
+border-radius:50%;
+font-size:24px;
+cursor:pointer;
+box-shadow:0 4px 15px rgba(0,0,0,.15);
+transition:.3s;
+}
+
+.left-icons span:hover,
+.right-icons span:hover{
+transform:translateY(-2px);
+}
+
+.logo{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:10px;
+width:100%;
+}
+
+.logo img{
+width:50px;
+height:50px;
+border-radius:50%;
+}
+
+.logo h1{
+
+font-family:'Poiret One', cursive;
+font-size:42px;
+font-weight:400;
+letter-spacing:2px;
+color:#111;
+text-align:center;
+
+}
+
+.search-box{
+display:none;
+padding:15px;
+background:white;
+}
+
+.search-box input{
+width:100%;
+padding:12px;
+border:1px solid #ddd;
+border-radius:8px;
+font-size:16px;
+}
+
+.sidebar{
+position:fixed;
+top:0;
+left:-280px;
+width:280px;
+height:100%;
+background:#fff;
+box-shadow:2px 0 10px rgba(0,0,0,.2);
+transition:.3s;
+z-index:9999;
+overflow-y:auto;
+}
+
+.sidebar.active{
+left:0;
+}
+
+.sidebar-header{
+padding:20px;
+font-size:22px;
+font-weight:600;
+border-bottom:1px solid #eee;
+}
+
+.sidebar a{
+display:block;
+padding:15px 20px;
+text-decoration:none;
+color:#111;
+border-bottom:1px solid #eee;
+}
+
+.sidebar a:hover{
+background:#f5f5f5;
+}
+
+.overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.5);
+display:none;
+z-index:9998;
+}
+
+.overlay.active{
+display:block;
+}
+
+.popup{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.7);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:10000;
+}
+
+.popup-box{
+
+background:url("images/popup.jpg") center center/cover no-repeat;
+width:90%;
+max-width:380px;
+padding:0;
+border-radius:20px;
+overflow:hidden;
+background:none;
+box-shadow:0 0 30px rgba(255,0,127,.5);
+border:1px solid rgba(255,255,255,.2);
+animation:pop .4s ease;
+
+}
+
+.popup-image{
+
+width:100%;
+display:block;
+
+}
+
+.popup-box h2{
+
+font-family:'Poiret One',cursive;
+font-size:38px;
+color:#00e5ff;
+margin-bottom:15px;
+
+}
+
+.popup-box p{
+
+font-size:15px;
+line-height:1.8;
+color:#ddd;
+
+}
+
+
+@keyframes pop{
+
+from{
+transform:scale(.7);
+opacity:0;
+}
+
+to{
+transform:scale(1);
+opacity:1;
+}
+
+}
+
+.popup-box h2{
+color:red;
+margin-bottom:10px;
+}
+
+.login-btn{
+text-align:center;
+padding:15px;
+}
+
+.login-btn a{
+display:inline-block;
+background:#ff007f;
+color:white;
+text-decoration:none;
+padding:12px 25px;
+border-radius:8px;
+font-weight:600;
+}
+
+.movie-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+padding:15px;
+}
+
+.movie-card{
+background:white;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+.movie-card img{
+width:100%;
+height:260px;
+object-fit:cover;
+}
+
+.movie-card h3{
+padding:10px;
+text-align:center;
+font-size:15px;
+}
+
+.download-btn{
+display:block;
+background:#22c55e;
+color:white;
+text-decoration:none;
+text-align:center;
+padding:12px;
+font-weight:600;
+}
+
+.footer{
+background:#111;
+color:white;
+text-align:center;
+padding:20px;
+margin-top:20px;
+}
+
+@media(max-width:600px){
+
+.header{
+height:65px;
+grid-template-columns:55px 1fr 55px;
+padding:0 8px;
+}
+
+.left-icons,
+.right-icons{
+width:55px;
+}
+
+.left-icons span,
+.right-icons span{
+width:40px;
+height:40px;
+font-size:20px;
+}
+
+.logo{
+gap:5px;
+}
+
+.logo img{
+width:38px;
+height:38px;
+}
+
+.logo h1{
+font-size:22px;
+letter-spacing:1px;
+}
+
+/* Search fix */
+.search-box{
+position:relative;
+z-index:10001;
+}
+
+.search-box input{
+position:relative;
+z-index:10002;
+}
+
+/* Sidebar behind search */
+.sidebar{
+z-index:9999;
+}
+
+.overlay{
+z-index:9998;
+}
+
+}
+
+@media (min-width:992px){
+
+.movie-grid{
+display:grid !important;
+grid-template-columns:repeat(4,1fr) !important;
+gap:15px !important;
+padding:15px !important;
+}
+
+.movie-card{
+width:100% !important;
+}
+
+.movie-card img{
+height:220px !important;
+object-fit:cover !important;
+}
+
+}
+
+.pagination{
+display:flex;
+justify-content:center;
+gap:10px;
+padding:20px;
+}
+
+.timer-text{
+margin-top:15px;
+font-size:13px;
+color:#aaa;
+}
+
+.pagination a{
+background:white;
+color:#111;
+padding:10px 15px;
+border-radius:8px;
+text-decoration:none;
+box-shadow:0 2px 8px rgba(0,0,0,.2);
+font-weight:600;
+}
+
+.pagination .active{
+background:#ff007f;
+color:white;
+}
+
+
+.contact{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:8px;
+margin:10px;
+}
+
+.contact img{
+width:25px;
+height:25px;
+object-fit:contain;
+}
+
+</style>
+</head>
+<body>
+
+<!-- Welcome Popup -->
+
+<div class="popup" id="adultPopup">
+
+    <div class="popup-box">
+
+        <a href="login.html">
+            <img src="images/popup.jpg" class="popup-image" alt="Welcome Popup">
+        </a>
+
+    </div>
+
+</div>
+
+<!-- Overlay -->
+
+<div class="overlay" id="overlay"></div>
+
+<!-- Sidebar -->
+
+<div class="sidebar" id="sidebar">
+
+<div class="sidebar-header">
+Categories
+</div>
+
+<a href="#">Hollywood</a>
+<a href="#">Bollywood</a>
+<a href="#">South Hindi Dubbed</a>
+<a href="#">Web Series</a>
+<a href="#">Netflix</a>
+<a href="#">Amazon Prime</a>
+<a href="#">Dual Audio</a>
+<a href="#">4K Movies</a>
+<a href="login.html">🕌 Interfaith</a>
+
+</div>
+
+<!-- Header -->
+
+<header class="header">
+
+<div class="left-icons">
+<span onclick="toggleSearch()">🔍</span>
+</div>
+
+<div class="logo">
+<img src="images/logo.png" alt="logo">
+<h1>MaKeMe</h1>
+</div>
+
+<div class="right-icons">
+<span onclick="openSidebar()">☰</span>
+</div>
+
+</header>
+
+<!-- Search -->
+
+<div class="search-box" id="searchBox">
+<input
+type="text"
+id="searchInput"
+placeholder="Search Movies..."
+onkeyup="searchMovies()">
+</div>
+
+<!-- Login Button -->
+
+<div class="login-btn" id="joinBox">
+<a href="login.html">
+🕌 Interfaith
+</a>
+</div>
+
+<!-- Movies -->
+
+<section class="movie-grid" id="movieGrid">
+
+<div class="movie-card" data-category="english">
+
+<img src="images/100.jpg">
+
+<h3>daddydack</h3>
+
+<a href="https://drive.google.com/file/d/1eiMPOSeouJl1JrrtseXzhXZQIR6FysO1/view?usp=drive_link"
+class="download-btn"
+target="_blank">
+PLAY VIDEO
+</a>
+
+</div>
+
+<div class="movie-card" data-category="english">
+<img src="images/101.jpg">
+<h3>kurela</h3>
+<a href="https://drive.google.com/file/d/1T5GN36AMI1mgDx3OB7419iXXkBOBdsZ5/view?usp=drive_link" 
+class="download-btn"
+target="_blank">
+PLAY VIDEO
+</a>
+
+</div>
+
+<div class="movie-card" data-category="english">
+
+<img src="images/102.jpg">
+
+<h3>brokeba</h3>
+
+<a href="https://drive.google.com/file/d/1A0qVzOVDFj2I38teoEZLKGG-RGt3o5Pg/view?usp=drive_link" 
+
+class="download-btn"
+
+target="_blank">
+
+PLAY VIDEO
+</a>
+
+</div>
+
+
+<div class="movie-card" data-category="english">
+
+<img src="images/103.jpg">
+
+<h3>summi</h3>
+
+<a href="https://drive.google.com/file/d/1j8d6bcHbvtSYfGSt_KV7HOtzGTuaFFtE/view?usp=drive_link" 
+
+class="download-btn"
+
+target="_blank">
+
+PLAY VIDEO
+</a>
+
+</div>
+
+<div class="movie-card" data-category="english">
+
+<img src="images/104.jpg">
+
+<h3>zikzak</h3>
+
+<a href="https://drive.google.com/file/d/1Olv0d2rb1CzSIz74ThHsbxNd3dgk57bY/view?usp=drive_link" 
+
+class="download-btn"
+
+target="_blank">
+
+PLAY VIDEO
+</a>
+
+</div>
+
+<div class="movie-card" data-category="english">
+
+<img src="images/105.jpg">
+
+<h3>serali</h3>
+
+<a href="https://drive.google.com/file/d/1q59It23_4rUKpSi6f4EMczUA7NcSCssz/view?usp=drive_link" 
+
+class="download-btn"
+
+target="_blank">
+
+PLAY VIDEO
+</a>
+
+</div>
+
+<div class="movie-card" data-category="english">
+
+<img src="images/106.jpg">
+
+<h3>dicalof</h3>
+
+<a href="https://drive.google.com/file/d/1HwXcH4me4Dl2gNWphwuu4ZKEvODbfib6/view?usp=drive_link" 
+
+class="download-btn"
+
+target="_blank">
+
+PLAY VIDEO
+</a>
+
+</div>
+
+<div class="movie-card" data-category="english">
+
+<img src="images/107.jpg">
+
+<h3>Lcaboo</h3>
+
+<a href="https://drive.google.com/file/d/1x4bhid8Sr6a4B2BGK-uXv-Y__dnHL9SZ/view?usp=drive_link" 
+
+class="download-btn"
+
+target="_blank">
+
+PLAY VIDEO
+</a>
+
+</div>
+
+</section>
+
+<!-- Pagination -->
+
+<div class="pagination">
+    <a href="index.html" class="active">1</a>
+    <a href="page2.html">2</a>
+    <a href="page3.html">3</a>
+    <a href="page4.html">4</a>
+    <a href="page5.html">5</a>
+
+    <a href="page2.html">Next →</a>
+</div>
+
+<footer class="footer">
+
+<p>
+Copyright © 2026.
+Created by MaKeMe Team.
+Powered by MaKeMe
+</p>
+
+<br>
+
+<h3>Support</h3>
+
+<p>
+<p class="contact">
+<img src="images/email.jpg">
+Email:
+<a href="mailto:makemeteam@proton.me">
+makemeteam@proton.me
+</a>
+</p>
+
+<p class="contact">
+
+<img src="images/telegram.jpg">
+
+Telegram:
+<a href="https://t.me/Makemeteam" target="_blank">
+t.me/Makemeteam
+</a>
+
+</p>
+
+<p class="contact">
+
+<img src="images/whatsapp.jpg">
+
+WhatsApp:
+<a href="https://chat.whatsapp.com/LKzvJO5O5KzI4SIfCW8Ukn" target="_blank">
+Join WhatsApp Group
+</a>
+
+</p>
+
+</footer>
+
+<script>
+
+function toggleSearch(){
+
+const box=document.getElementById("searchBox");
+
+if(box.style.display==="block"){
+box.style.display="none";
+}else{
+box.style.display="block";
+}
+
+}
+
+function openSidebar(){
+
+document.getElementById("searchBox").style.display="none";
+
+document.getElementById("sidebar").classList.add("active");
+
+document.getElementById("overlay").classList.add("active");
+
+}
+
+document
+.getElementById("overlay")
+.addEventListener("click",function(){
+
+document
+.getElementById("sidebar")
+.classList
+.remove("active");
+
+document
+.getElementById("overlay")
+.classList
+.remove("active");
+
+});
+
+function searchMovies(){
+
+let input=document
+.getElementById("searchInput")
+.value
+.toLowerCase();
+
+let cards=document
+.querySelectorAll(".movie-card");
+
+cards.forEach(card=>{
+
+let title=card
+.querySelector("h3")
+.innerText
+.toLowerCase();
+
+if(title.includes(input)){
+card.style.display="block";
+}else{
+card.style.display="none";
+}
+
+});
+
+}
+
+const popup=document.getElementById("adultPopup");
+
+const lastShown=
+localStorage.getItem("popupTime");
+
+const now=Date.now();
+
+if(
+!lastShown ||
+now-lastShown > 15*60*1000
+){
+
+popup.style.display="flex";
+
+setTimeout(()=>{
+
+popup.style.display="none";
+
+},5000);
+
+localStorage.setItem(
+"popupTime",
+now
+);
+
+}
+
+</script>
+
+<script type="module">
+
+import {
+initializeApp
+}
+from
+"https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
+
+
+import {
+getAuth,
+onAuthStateChanged,
+signOut
+}
+from
+"https://www.gstatic.com/firebasejs/12.14.0/firebase-auth.js";
+
+
+const firebaseConfig={
+
+apiKey:"AIzaSyA5Y1FqxM9wnqKiB_Fv6-rc2kw-h33AvFg",
+authDomain:"makeme-1f29b.firebaseapp.com",
+projectId:"makeme-1f29b",
+storageBucket:"makeme-1f29b.firebasestorage.app",
+messagingSenderId:"197191209445",
+appId:"1:197191209445:web:499c8daa1678d77bee9f0c"
+
+};
+
+
+const app=initializeApp(firebaseConfig);
+
+const auth=getAuth(app);
+
+
+
+onAuthStateChanged(auth,(user)=>{
+
+console.log("USER =", user);
+
+
+let box=document.getElementById("joinBox");
+
+
+
+if(user){
+
+
+box.innerHTML=`
+
+<div style="
+display:flex;
+gap:10px;
+justify-content:center;
+flex-wrap:wrap;
+">
+
+<a href="profile.html"
+style="
+background:#ff007f;
+color:white;
+padding:12px 20px;
+border-radius:8px;
+text-decoration:none;
+">
+💬 Chat
+</a>
+
+<a href="profile.html"
+style="
+background:#111;
+color:white;
+padding:12px 20px;
+border-radius:8px;
+text-decoration:none;
+">
+👤 Profile
+</a>
+
+<button id="logoutBtn"
+style="
+background:#ff1744;
+color:white;
+padding:12px 20px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+">
+🚪 Logout
+</button>
+
+</div>
+
+`;
+
+document.getElementById("logoutBtn").onclick=async()=>{
+
+await signOut(auth);
+
+window.location.reload();
+
+};
+
+</script>
+
+</body>
+</html>
