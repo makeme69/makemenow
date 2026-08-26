@@ -51,6 +51,10 @@ const auth = getAuth(app);
 
 const db = getFirestore(app);
 
+// Interfaith Inbox secure bridge URL
+// Change only if you use a different bridge domain.
+const INTERFAITH_BRIDGE_API = "https://bridge.makemenow.online/api/interfaith/approve";
+
 // =========================================
 // HTML Objects
 // =========================================
@@ -502,96 +506,57 @@ if(searchUser){
 
 
 window.approveRequest = async function(requestId){
-
-       
-
     try{
-
-        // Request data lo
         const request = allRequests.find(r => r.id === requestId);
-        console.log("===== REQUEST =====");
-        console.log(request);
-        console.log("UID =", request.uid);
-        console.log("USERNAME =", request.username);
+        if(!request) throw new Error("Request not found. Refresh and try again.");
 
-        // Firestore update
-        await updateDoc(
-            doc(db,"interfaith_requests",requestId),
-            {
-                approved:true,
-                status:"approved",
-                approvedBy:"Admin",
-                approvedTime:new Date().toLocaleString()
-            }
-        );
+        // The logged-in MaKeMeNow admin proves the request to the secure server.
+        const adminUser = auth.currentUser;
+        if(!adminUser) throw new Error("Admin login required.");
+        const idToken = await adminUser.getIdToken();
 
-        // CometChat User Create
-        // CometChat User Create
+        const bridgeResponse = await fetch(INTERFAITH_BRIDGE_API, {
+            method:"POST",
+            headers:{
+                "Content-Type":"application/json",
+                "Authorization":"Bearer " + idToken
+            },
+            body:JSON.stringify({ requestId })
+        });
 
-const response = await fetch("/api/cometchat/create-user",{
-    method:"POST",
-    headers:{
-        "Content-Type":"application/json"
-    },
-    body:JSON.stringify({
-        uid:request.uid,
-        username:request.username
-    })
-});
+        const bridgeResult = await bridgeResponse.json().catch(()=>({}));
+        if(!bridgeResponse.ok || !bridgeResult.success){
+            throw new Error(bridgeResult.error || "Inbox account creation failed.");
+        }
 
-const result = await response.json();
+        // Existing MaKeMeNow/CometChat flow stays in place.
+        const response = await fetch("/api/cometchat/create-user",{
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({ uid:request.uid, username:request.username })
+        });
+        const result = await response.json();
+        console.log("Create User:", result);
 
-console.log("Create User:", result);
+        const tokenResponse = await fetch("/api/cometchat/token",{
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({ uid:request.uid })
+        });
+        const tokenResult = await tokenResponse.json();
+        console.log("Token Result:", tokenResult);
 
-// Generate Auth Token
-const tokenResponse = await fetch("/api/cometchat/token",{
-    method:"POST",
-    headers:{
-        "Content-Type":"application/json"
-    },
-    body:JSON.stringify({
-        uid:request.uid
-    })
-});
+        const authToken = tokenResult.data?.authToken;
+        if(authToken) localStorage.setItem("cometchatAuthToken",authToken);
 
-const tokenResult = await tokenResponse.json();
-
-console.log("Token Result:", tokenResult);
-
-const authToken = tokenResult.data?.authToken;
-
-if(!authToken){
-
-    alert("❌ Auth Token Generate Failed");
-
-    console.log(tokenResult);
-
-    return;
-
-}
-
-localStorage.setItem("cometchatAuthToken",authToken);
-
-alert("✅ User Approved");
-
-await loadInterfaithRequests();
-
-await loadDashboard();
-
-// Abhi redirect mat karna
-// window.location.href="interfaith.html";
-
+        alert("✅ User Approved and Interfaith Inbox ID created");
+        await loadInterfaithRequests();
+        await loadDashboard();
     }catch(e){
-
-        
-
-        
-
+        console.error("Approve request failed:",e);
+        alert("❌ " + (e.message || "Approval failed. Please try again."));
     }
-
 };
-
-
 
 window.rejectRequest = async function(requestId){
 
